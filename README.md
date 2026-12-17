@@ -88,6 +88,11 @@ Database operations will be implemented using direct, parameterized SQL queries 
 - [ ] Technical documentation
 - [ ] Deployment
 
+## Passwords:
+
+-- Local demo accounts only. Passwords are public test credentials.
+-- admin: AdminDemo123! | user: UserDemo123! | movie_fan: MovieFan123!
+
 ## Author
 
 **Stoyan Mezinov**
