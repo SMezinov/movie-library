@@ -1,0 +1,77 @@
+{% macro load_head(title) %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} | MovieLibrary</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}">
+</head>
+{% endmacro %}
+
+
+{% macro load_navigation(current_user) %}
+<nav aria-label="Main">
+    {% if current_user %}
+        <a href="/movies">Library</a>
+        {% if current_user.role_name == 'admin' %}
+            <a href="/movies/add">Add movie</a>
+            <a href="/admin/users">Users</a>
+        {% endif %}
+        <button type="button" disabled>Log out</button>
+    {% else %}
+        <a href="/">Home</a>
+        <a href="/login">Sign in</a>
+    {% endif %}
+</nav>
+{% endmacro %}
+
+
+{% macro load_header(current_user) %}
+<header>
+    <div class="container">
+        <a class="brand" href="/">Movie<span>Library</span></a>
+        {{ load_navigation(current_user) }}
+    </div>
+</header>
+{% endmacro %}
+
+
+{% macro load_footer() %}
+<footer>
+    <div class="container">MovieLibrary &middot; Stoyan Mezinov</div>
+</footer>
+{% endmacro %}
+
+
+{% macro rating_badge(movie) %}
+<span class="rating">
+    {% if movie.rating_status == 'completed' and movie.rating is not none %}
+        TMDB {{ '%.2f'|format(movie.rating) }} / 10
+    {% elif movie.rating_status == 'pending' %}
+        Rating pending
+    {% elif movie.rating_status == 'failed' %}
+        Rating lookup failed
+    {% else %}
+        Rating unavailable
+    {% endif %}
+</span>
+{% endmacro %}
+
+
+{% macro movie_card(movie) %}
+<article class="movie-card">
+    <h2>
+        <a class="poster" href="/movies/{{ movie.movie_id }}">
+            <span>{{ movie.release_year }}</span>
+            <strong>{{ movie.title }}</strong>
+        </a>
+    </h2>
+    <p>{{ movie.director }}</p>
+    {{ rating_badge(movie) }}
+    {% if current_user and current_user.role_name == 'admin' %}
+        <div class="actions">
+            <a href="/movies/{{ movie.movie_id }}/edit">Edit</a>
+            <a href="/movies/{{ movie.movie_id }}/delete">Delete</a>
+        </div>
+    {% endif %}
+</article>
+{% endmacro %}

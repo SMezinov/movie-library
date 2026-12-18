@@ -1,0 +1,29 @@
+{% from 'macros.html' import load_head, load_header, load_footer, rating_badge with context %}
+
+<!DOCTYPE html>
+<html lang="en">
+{{ load_head('Movie details') }}
+<body>
+    {{ load_header(current_user) }}
+
+    <main class="container">
+        <a href="/movies">Back to library</a>
+        {% if movie %}
+            <h1>{{ movie.title }}</h1>
+            <p>{{ movie.release_year }} &middot; Directed by {{ movie.director }}</p>
+            {{ rating_badge(movie) }}
+            <div class="actions">
+                <a href="/movies/{{ movie.movie_id }}">Refresh</a>
+                {% if current_user and current_user.role_name == 'admin' %}
+                    <a href="/movies/{{ movie.movie_id }}/edit">Edit</a>
+                    <a href="/movies/{{ movie.movie_id }}/delete">Delete</a>
+                {% endif %}
+            </div>
+        {% else %}
+            <h1>Movie not found</h1>
+        {% endif %}
+    </main>
+
+    {{ load_footer() }}
+</body>
+</html>

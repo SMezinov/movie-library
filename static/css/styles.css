@@ -1,0 +1,266 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #0d1119;
+    color: #f5f6fa;
+    font: 1rem/1.5 "Segoe UI", Arial, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.container {
+    width: min(1120px, 100% - 32px);
+    margin: 0 auto;
+}
+
+header, footer, .panel {
+    background: #161c27;
+}
+
+header {
+    border-bottom: 1px solid #293142;
+}
+
+header .container, nav, .actions, .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+header .container {
+    justify-content: space-between;
+    padding: 18px 0;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand span, .hero span {
+    color: #ff525b;
+}
+
+a {
+    color: #ff9298;
+    text-underline-offset: 4px;
+}
+
+.brand, nav a, .button, .poster {
+    color: #fff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 3px solid #ffcb82;
+    outline-offset: 4px;
+}
+
+main {
+    flex: 1;
+    padding: 48px 0;
+}
+
+h1, h2 {
+    margin: 0 0 16px;
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+p, footer, .credits {
+    color: #b3bfd1;
+}
+
+footer, .credits {
+    padding: 20px 0;
+    border-top: 1px solid #293142;
+    font-size: 0.9rem;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 40px;
+    padding: 32px 0 64px;
+}
+
+.hero h1 {
+    font-size: clamp(2.75rem, 6vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.hero p {
+    max-width: 36ch;
+    margin: 24px 0;
+    font-size: 1.15rem;
+}
+
+.hero img {
+    width: 100%;
+    border-radius: 16px;
+}
+
+.credits h2, .credits p {
+    font-size: inherit;
+    margin: 4px 0;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 24px;
+}
+
+.movie-card {
+    max-width: 340px;
+}
+
+.poster {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    aspect-ratio: 2 / 3;
+    padding: 20px;
+    border-radius: 10px;
+    background: radial-gradient(circle at 65% 36%, #ffcc89 16%, transparent 16.5%),
+                linear-gradient(145deg, #642735, #da6246 40%, #211625 70%);
+    font-size: 1.75rem;
+    letter-spacing: -0.03em;
+}
+
+.movie-card:nth-child(3n+2) .poster {
+    background: radial-gradient(circle at 35% 45%, #a0ece4 12%, transparent 12.5%),
+                linear-gradient(30deg, #101934 30%, #399091, #12435c);
+}
+
+.movie-card:nth-child(3n) .poster {
+    background: radial-gradient(circle at 50% 40%, #ffd1da 20%, transparent 20.5%),
+                linear-gradient(165deg, #372855, #a86a98 40%, #221c39 70%);
+}
+
+.poster strong {
+    padding: 4px 8px;
+    background: #0d1119cc;
+    border-radius: 4px;
+}
+
+.poster span, .rating {
+    padding: 4px 10px;
+    background: #101521;
+    border: 1px solid #394559;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    letter-spacing: normal;
+}
+
+.rating {
+    display: inline-block;
+    color: #ffcb82;
+}
+
+.panel {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.actions, .panel > button {
+    margin-top: 20px;
+}
+
+.filters {
+    margin-bottom: 32px;
+}
+
+.filters label {
+    flex: 1 1 240px;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px;
+    font: inherit;
+    color: #c2ccdc;
+    background: #0d1119;
+    border: 1px solid #465269;
+    border-radius: 6px;
+}
+
+.button, button {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 6px;
+    background: #c82c3c;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+}
+
+button:disabled {
+    background: #344056;
+    color: #c2ccdc;
+    cursor: not-allowed;
+}
+
+.error, button.danger {
+    color: #ffadb1;
+    background: #51242e;
+}
+
+table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 6px;
+    text-align: left;
+    border-bottom: 1px solid #394559;
+}
+
+@media (max-width: 720px) {
+    main {
+        padding: 28px 0;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 0 0 32px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav button {
+        padding: 8px;
+    }
+}

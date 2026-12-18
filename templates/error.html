@@ -1,0 +1,23 @@
+{% from 'macros.html' import load_head, load_header, load_footer with context %}
+
+<!DOCTYPE html>
+<html lang="en">
+{{ load_head('Error') }}
+<body>
+    {{ load_header(current_user) }}
+
+    <main class="container">
+        <section class="panel">
+            <h1>Error {{ status_code }}</h1>
+            <p>{{ message or 'Something went wrong. Please try again.' }}</p>
+            {% if status_code == 401 %}
+                <a href="/login">Sign in</a>
+            {% else %}
+                <a href="/">Back to home</a>
+            {% endif %}
+        </section>
+    </main>
+
+    {{ load_footer() }}
+</body>
+</html>

@@ -1,10 +1,31 @@
+{% from 'macros.html' import load_head, load_header, load_footer with context %}
+
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
+{{ load_head('Home') }}
 <body>
+    {{ load_header(current_user) }}
 
+    <main class="container">
+        <div class="hero">
+            <div>
+                <h1>Find your next <span>film.</span></h1>
+                <p>Browse the collection, explore directors and compare movie ratings.</p>
+                {% if current_user %}
+                    <a class="button" href="/movies">Browse movies</a>
+                {% else %}
+                    <a class="button" href="/login">Sign in</a>
+                {% endif %}
+            </div>
+            <img src="{{ url_for('static', path='images/MovieLibrary-Logo.png') }}" alt="MovieLibrary">
+        </div>
+
+        <section class="credits">
+            <h2>Credits</h2>
+            <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+        </section>
+    </main>
+
+    {{ load_footer() }}
 </body>
 </html>

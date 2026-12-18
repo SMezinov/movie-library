@@ -1,0 +1,28 @@
+{% from 'macros.html' import load_head, load_header, load_footer with context %}
+
+<!DOCTYPE html>
+<html lang="en">
+{{ load_head('Sign in') }}
+<body>
+    {{ load_header(current_user) }}
+
+    <main class="container">
+        <section class="panel">
+            <h1>Sign in</h1>
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <label for="username">Username</label>
+            <input id="username" type="text" disabled>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" disabled>
+
+            <button type="button" disabled>Sign in</button>
+        </section>
+    </main>
+
+    {{ load_footer() }}
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% from 'macros.html' import load_head, load_header, load_footer with context %}
+
+<!DOCTYPE html>
+<html lang="en">
+{{ load_head('User management') }}
+<body>
+    {{ load_header(current_user) }}
+
+    <main class="container">
+        <h1>User management</h1>
+        {% if current_user and current_user.role_name == 'admin' %}
+            {% if users %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                            <tr>
+                                <td>{{ user.username }}</td>
+                                <td>{{ user.role_name }}</td>
+                                <td>{% if user.is_blocked %}Blocked{% else %}Active{% endif %}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No users found.</p>
+            {% endif %}
+        {% else %}
+            <p>Access denied.</p>
+        {% endif %}
+    </main>
+
+    {{ load_footer() }}
+</body>
+</html>

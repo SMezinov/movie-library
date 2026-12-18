@@ -1,0 +1,27 @@
+{% from 'macros.html' import load_head, load_header, load_footer with context %}
+
+<!DOCTYPE html>
+<html lang="en">
+{{ load_head('Delete movie') }}
+<body>
+    {{ load_header(current_user) }}
+
+    <main class="container">
+        <section class="panel">
+            <h1>Delete movie?</h1>
+            {% if movie %}
+                <p>Remove <strong>{{ movie.title }} ({{ movie.release_year }})</strong> from the library?</p>
+                <div class="actions">
+                    <button class="danger" type="button" disabled>Delete movie</button>
+                    <a href="/movies/{{ movie.movie_id }}">Cancel</a>
+                </div>
+            {% else %}
+                <p>Movie not found.</p>
+                <a href="/movies">Back to library</a>
+            {% endif %}
+        </section>
+    </main>
+
+    {{ load_footer() }}
+</body>
+</html>
