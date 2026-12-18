@@ -16,3 +16,7 @@ class Movie(MovieData):
     rating: float | None = Field(default=None, ge=0, le=10)
     rating_status: Literal['pending', 'completed', 'not_found', 'failed']
     created_at: datetime
+    tmdb_id: int | None = None
+    poster_path: str | None = None
+    backdrop_path: str | None = None
+    overview: str | None = None
